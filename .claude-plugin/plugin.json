@@ -1,7 +1,7 @@
 {
-  "name": "plain-language-writing",
-  "description": "Write clearly in English or Chinese. Simplify the last reply in its original language or give both versions on request.",
-  "version": "0.3.0",
+  "name": "lost",
+  "description": "Rewrite the last reply or a draft in clear language. Keep Chinese and English passages in their original languages, or translate on request.",
+  "version": "0.4.0",
   "license": "MIT",
   "author": {
     "name": "Plain Language Writing contributors"

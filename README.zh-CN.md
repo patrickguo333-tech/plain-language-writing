@@ -2,19 +2,18 @@
 
 [English](README.md) · 简体中文
 
-先回答读者最关心的问题。结论有条件，就把条件和结论放在一起。保留准确的数字和术语，别替人作承诺。
+**“没听懂，换个说法。”**
 
-**Beta 0.3.0** · 支持中文和英文。改写时沿用原文语言。需要翻译或两个版本时，直接指定语言和顺序。
+在 Claude Code 或 Hermes Agent 中用 `/lost`，在 Codex 中用 `$lost`。
 
-## 上一条没看懂
+**Beta 0.4.0** · 只发命令，重写上一条回复。后面附上原文，就改你给的那段。中文、英文用同一套规则，先把答案讲清楚，再检查条件、数字和例外有没有漏。
 
-装好后在同一会话中试试下列用法。Codex 用 `$plain-language-writing`，Claude Code 和 Hermes 用 `/plain-language-writing`。
-
-| 你想要什么 | 可以这样说 |
+| 你想要什么 | 怎么用 |
 | --- | --- |
-| 上一条是英文，想看更简单的英文 | `$plain-language-writing 说人话` |
-| 上一条是中文，想看更简单的中文 | `/plain-language-writing In plain language, please.` |
-| 同一份内容要两个版本 | `/plain-language-writing 先用中文写给客户，再给英文版。` |
+| 把刚才的中文或英文说得简单点 | `/lost` |
+| 一份通知有中英两段，两段都要改 | `$lost` 后面附上原文，两种语言都保留 |
+| 把一段内容写成两个版本 | `/lost 先给中文，再给英文。` |
+| 英文保持英文，接口名原样保留 | `$lost 讲简单点，保留 refund_status。` |
 
 还没安装也可以直接试这句话。
 
@@ -54,23 +53,23 @@
 
 ## 安装
 
-**从 0.2.0 升级**　新版调用名是 `plain-language-writing`。如果你装过 `shuo-ren-hua`，先备份旧目录，移出技能目录。旧版提醒只移除你自己添加的那一项。安装新版后，按需重新生成提醒。安装脚本不会替你停用旧版。
+**升级到 0.4.0**　旧版技能文件夹可能叫 `plain-language-writing` 或 `shuo-ren-hua`。先把你安装过的旧版移出技能目录并备份。如果曾添加自动提醒，只移除对应的旧条目。装好新版后按需重新生成提醒。安装脚本不会自动替换旧目录。
 
 从 GitHub 的 **Code → Download ZIP** 下载并解压。在含有 `setup_skill.py` 的目录里打开终端。选你用的工具，执行对应的一行。脚本使用 Python 3.9 或更高版本的标准库。去掉 `--install` 可以先看目标路径。
 
 | 工具 | 安装命令 | 在新会话中试用 |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$plain-language-writing` 后接任务 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/plain-language-writing` 后接任务 |
-| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/plain-language-writing` 后接任务 |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$lost` 后接任务 |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/lost` 后接任务 |
+| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/lost` 后接任务 |
 
-也可以手动复制整个 [plain-language-writing](skills/plain-language-writing/) 文件夹到对应的技能目录。默认分别是 `~/.agents/skills/`、`~/.claude/skills/`、`~/.hermes/skills/`。Windows 可将 `python3` 换成 `py -3`。多配置用户请核对预览路径。安装遇到同名目录会停止。
+也可以手动复制整个 [lost](skills/lost/) 文件夹到对应的技能目录。默认分别是 `~/.agents/skills/`、`~/.claude/skills/`、`~/.hermes/skills/`。Windows 可将 `python3` 换成 `py -3`。多配置用户请核对预览路径。安装遇到同名目录会停止。
 
-只想在 Claude Code 里试一次，可以从仓库根目录运行 `claude --plugin-dir .`，再用 `/plain-language-writing:plain-language-writing` 调用，无需复制文件。
+只想在 Claude Code 里试一次，可以从仓库根目录运行 `claude --plugin-dir .`，再用 `/lost:lost` 调用，无需复制文件。
 
 ## 想让每次提问都带上提醒
 
-安装后可以点名调用，也可以由工具按描述选用。自动选择有遗漏的可能。想在每次提问时都提醒模型，可以另行启用本地脚本。它只取 [SKILL.md](skills/plain-language-writing/SKILL.md) 里以 `> ` 开头的第一行作为提醒。要改提醒，只需改本机已安装的这一行。
+安装后可以点名调用，也可以由工具按描述选用。自动选择有遗漏的可能。想在每次提问时都提醒模型，可以另行启用本地脚本。它只取 [SKILL.md](skills/lost/SKILL.md) 里以 `> ` 开头的第一行作为提醒。要改提醒，只需改本机已安装的这一行。
 
 在 macOS 或 Linux 上运行下表的命令，查看为本机生成的配置。**命令只打印，不会替你改设置。** 先检查输出中的解释器和脚本路径，再把新增条目合入相应事件的数组。已有同名事件时追加一项，保留原来的条目。不要重复添加同一个脚本。
 
@@ -84,11 +83,11 @@
 
 脚本会在本机接收工具传入的事件数据。它不联网，不保存对话，不改项目文件。工具自身怎样处理会话取决于各自的设置。自动提醒只影响模型收到的指令，无法保证每次回答都符合要求。
 
-**卸载或升级**　先删除自己添加的提醒条目，备份并移出对应技能目录中的 `plain-language-writing` 文件夹。升级时再安装新版。不要删除整个技能目录或清空其他设置。
+**卸载或升级**　先删除自己添加的提醒条目，备份并移出对应技能目录中的 `lost` 文件夹。升级时再安装新版。不要删除整个技能目录或清空其他设置。
 
 ## 参考资料
 
-重说上一条的做法借鉴了 [pstack 的 `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md)。本 Skill 补上了“沿用上一条回复的语言”，避免把改写变成翻译。保留准确术语的例子也参考了 [pstack 的技术写作指南](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)。
+重说上一条的做法借鉴了 [pstack 的 `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md)。原文有中英两段时，本 Skill 会分别改写，保留两种语言。保留准确术语的例子也参考了 [pstack 的技术写作指南](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)。
 
 [PrefEval，ICLR 2025](https://arxiv.org/abs/2502.09597) 研究了模型在多轮对话里遵循用户偏好的表现。回答前再提醒一次，在多项实验中有帮助。这里用同样的思路提醒模型，效果请用自己的任务比较。用词和术语的选择也参考了 [Google 技术写作指南](https://developers.google.com/tech-writing/one/words)。
 

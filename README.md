@@ -2,19 +2,18 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Get a straight answer without losing the conditions that make it true. Use familiar words, keep exact technical names, and leave out promises the source never made.
+**“You lost me.”**
 
-**Beta 0.3.0** · Write in English or Chinese. Rewrites keep the original language. Ask for a translation or for both versions in the order you need.
+Use `/lost` in Claude Code or Hermes Agent, or `$lost` in Codex.
 
-## Make the last answer clearer
-
-Try one of these in the same chat. Use `$plain-language-writing` in Codex or `/plain-language-writing` in Claude Code and Hermes.
+**Beta 0.4.0** · Send the command on its own to simplify the last answer. Add a passage to edit that text instead. The same rules apply to English and Chinese. Lead with the answer. Keep conditions, numbers and exceptions.
 
 | Goal | Example |
 | --- | --- |
-| Simplify the last English answer, keeping it in English | `$plain-language-writing 说人话` |
-| Simplify the last Chinese answer, keeping it in Chinese | `/plain-language-writing In plain language, please.` |
-| Get both versions | `/plain-language-writing Write this for customers in Chinese, then in English.` |
+| Simplify the last English or Chinese answer | `/lost` |
+| Edit both halves of a bilingual notice | Type `$lost` and paste both versions. Each keeps its language. |
+| Get two versions of a single passage | `/lost Chinese first, then English.` |
+| Keep the original language and an exact field name | `$lost Make it clearer. Keep refund_status unchanged.` |
 
 To try the idea before installing, paste this prompt.
 
@@ -53,23 +52,23 @@ Try the same task for an engineer who needs the exact name `refund_status`. Chec
 
 ## Install
 
-**Upgrading from 0.2.0?** The new command name is `plain-language-writing`. If you installed `shuo-ren-hua`, back up that folder and move it out of the skills directory before installing. Remove only its optional reminder entry. Generate a new reminder afterward if needed. The installer leaves the old version alone.
+**Upgrading to 0.4.0?** If you installed `plain-language-writing` or `shuo-ren-hua`, back up the old folder and move it out of your skills directory. Remove only the corresponding optional reminder. The installer leaves other folders alone. Generate a new reminder after installing if needed.
 
 Download and extract the ZIP from **Code → Download ZIP**. Open a terminal in the folder with `setup_skill.py`. You need Python 3.9 or later. Choose one command below. Leave off `--install` to preview the destination. The installer stops if the folder already exists.
 
 | Tool | Install | Start a new chat and type this before your task |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$plain-language-writing` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/plain-language-writing` |
-| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/plain-language-writing` |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$lost` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/lost` |
+| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/lost` |
 
-On Windows you can use `py -3` in place of `python3`. For a manual install, copy the entire [plain-language-writing folder](skills/plain-language-writing/) to `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, or `~/.hermes/skills/` for Hermes. If you use multiple profiles, check the preview first.
+On Windows you can use `py -3` in place of `python3`. For a manual install, copy the entire [lost folder](skills/lost/) to `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, or `~/.hermes/skills/` for Hermes. If you use multiple profiles, check the preview first.
 
-To try it in Claude Code without installing, run `claude --plugin-dir .` from the repository root, then use `/plain-language-writing:plain-language-writing`.
+To try it in Claude Code without installing, run `claude --plugin-dir .` from the repository root, then use `/lost:lost`.
 
 ## Optional reminders
 
-Call the skill by name when you need it. Your agent may also select it automatically. If you want a reminder on each prompt, the local script reads the first line that starts with `> ` in the installed [SKILL.md](skills/plain-language-writing/SKILL.md).
+Call the skill by name when you need it. Your agent may also select it automatically. If you want a reminder on each prompt, the local script reads the first line that starts with `> ` in the installed [SKILL.md](skills/lost/SKILL.md).
 
 After installation on macOS or Linux, choose one command below. **It only prints settings.** Review the paths, then add the new entry to the event list in your configuration file. Keep any existing entries and avoid adding the same script twice.
 
@@ -83,11 +82,11 @@ Start a new chat and review any trust prompts. In Hermes, check `hermes hooks li
 
 The script reads the event locally. It does not connect to the network, save conversations, or edit project files. The host handles the conversation under its own settings. A reminder cannot guarantee that a model follows every instruction.
 
-**To uninstall or upgrade**, remove only the reminder entry you added. Back up the installed `plain-language-writing` folder and move it out of the skills directory. To upgrade, install the new version afterward.
+**To uninstall or upgrade**, remove only the reminder entry you added. Back up the installed `lost` folder and move it out of the skills directory. To upgrade, install the new version afterward.
 
 ## Where the examples come from
 
-The quick rewrite takes its cue from [pstack’s `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md). The skill adds a language rule so a request for simpler wording does not turn into a translation. The writing examples also draw on [pstack’s technical writing guide](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md) and [Google’s guide to choosing words](https://developers.google.com/tech-writing/one/words).
+The quick rewrite takes its cue from [pstack’s `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md). The skill keeps the source language and can edit both parts of a bilingual reply. The writing examples also draw on [pstack’s technical writing guide](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md) and [Google’s guide to choosing words](https://developers.google.com/tech-writing/one/words).
 
 [PrefEval](https://arxiv.org/abs/2502.09597) studies how models follow preferences across conversations. The optional reminder lets you try that idea on your own tasks.
 
