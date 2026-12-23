@@ -1,65 +1,82 @@
-# 说人话 · shuo-ren-hua
+# Plain Language Writing
 
-让 AI 用读者熟悉的中文回答问题。技术细节、数字和限制条件都要讲准。
+English · [简体中文](README.zh-CN.md)
 
-**原稿**　缺货订单前置识别已完成试点，后续计划推进规模化落地。
+Get a straight answer without losing the conditions that make it true. Use familiar words, keep exact technical names, and leave out promises the source never made.
 
-**如果你只知道这些**　提前识别缺货订单的试点已结束，接下来计划扩大使用范围。
+**Beta 0.2.0** · The installed skill targets Chinese writing. The English examples below show the same editing choices. You can try the rewrite prompt in either language. The command is still `shuo-ren-hua`.
 
-**如果你还有试点记录**　两条线试跑了 4 小时，6 张缺货单在拣货前就被发现了。过去，要到打包时才会发现。正式仓还没启用这项检查，后续计划扩大试用范围。
+## Make the last answer clearer
 
-最后一版里的数字必须来自记录。没有记录就不能补上去。
+If an answer is hard to follow, ask for another pass in the same chat. This works as a standalone prompt.
 
-代写时再核对一件事。回信里有没有你没答应过的安排？如果一句保证只在某些条件下成立，第一句就要写出条件。
+> Say that again in plain language. Keep the language of your last reply, the facts, and any limits. Give me just the rewrite.
 
-## 拿自己的问题试一试
+**Before**
 
-先用原来的方式问一次，再开新会话，点名调用这个 Skill，给它同一份材料。比较两版，看看读完第一句能否做判断，有没有自造的词，有没有少掉限制条件。
+> Requests received prior to noon on a business day will undergo review on the date of receipt.
 
-> 给门店主管写两句话。两家店试了自动退款。48 笔里 45 笔在 5 分钟内到账，另 3 笔还在核对。原流程的到账时间没统计。现在能说退款更快了吗？
+**After**
 
-一份合适的答复是“目前还不能说退款更快，原流程没有统计到账时间。两家店试了 48 笔自动退款，45 笔在 5 分钟内到账，另 3 笔还在核对。”
+> If we receive your request before noon on a business day, we’ll review it that day.
 
-再试一次，把读者换成工程师，要求保留接口名 `refund_status`。检查接口名有没有被改写，3 笔待核对有没有被误写成 3 笔失败。
+“Review” matters. The original gives no deadline for a decision. If you need both languages, ask for them explicitly. For example, “Give me the Chinese version first, then the English version. Keep the same conditions in both.”
 
-## 安装
+## Write from notes
 
-从 GitHub 的 **Code → Download ZIP** 下载并解压。在含有 `setup_skill.py` 的目录里打开终端。选你用的工具，执行对应的一行。脚本使用 Python 3.9 或更高版本的标准库。去掉 `--install` 可以先看目标路径。
+A report says the team finished a pilot to spot orders with missing stock and plans to expand it. How much can you say?
 
-| 工具 | 安装命令 | 在新会话中试用 |
+- **With only the report**, write “The team finished testing a way to flag orders with missing stock. It plans to expand the trial.”
+- **With supporting records**, you can be more specific. “In a four-hour trial on two lines, the team flagged six orders before picking. Previously, staff discovered shortages at packing. The main warehouse hasn't started using the check. The team plans to expand the trial.”
+
+Only include numbers the records support. When drafting a message for someone, check the last line for promises they never made.
+
+## Compare two replies
+
+Ask once as usual. Start a fresh chat, call the skill by name, and use the same facts. Check the first sentence, the numbers, and the limits of the claim.
+
+> Write two sentences for a store manager. Two stores tested automatic refunds. Of 48 refunds, 45 arrived within five minutes and three are still under review. We didn't measure how long the old process took. Can we say refunds are faster?
+
+A careful answer might read “We can't say refunds are faster because we didn't time the old process. Across two stores, 45 of 48 refunds arrived within five minutes and three are still under review.”
+
+Try the same task for an engineer who needs the exact name `refund_status`. Check that the name stays intact and the three pending refunds do not become three failures.
+
+## Install
+
+Download and extract the ZIP from **Code → Download ZIP**. Open a terminal in the folder with `setup_skill.py`. You need Python 3.9 or later. Choose one command below. Leave off `--install` to preview the destination. The installer stops if the folder already exists.
+
+| Tool | Install | Start a new chat and type this before your task |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$shuo-ren-hua` 后接任务 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/shuo-ren-hua` 后接任务 |
-| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/shuo-ren-hua` 后接任务 |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$shuo-ren-hua` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/shuo-ren-hua` |
+| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/shuo-ren-hua` |
 
-也可以手动复制整个 [shuo-ren-hua](skills/shuo-ren-hua/) 文件夹到对应的技能目录。默认分别是 `~/.agents/skills/`、`~/.claude/skills/`、`~/.hermes/skills/`。Windows 可将 `python3` 换成 `py -3`。多配置用户请核对预览路径。安装遇到同名目录会停止。
+On Windows you can use `py -3` in place of `python3`. For a manual install, copy the entire [shuo-ren-hua folder](skills/shuo-ren-hua/) to `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, or `~/.hermes/skills/` for Hermes. If you use multiple profiles, check the preview first.
 
-只想在 Claude Code 里试一次，可以从仓库根目录运行 `claude --plugin-dir .`，再用 `/shuo-ren-hua:shuo-ren-hua` 调用，无需复制文件。
+To try it in Claude Code without installing, run `claude --plugin-dir .` from the repository root, then use `/shuo-ren-hua:shuo-ren-hua`.
 
-## 想让每次提问都带上提醒
+## Optional reminders
 
-安装后可以点名调用，也可以由工具按描述选用。自动选择有遗漏的可能。想在每次提问时都提醒模型，可以另行启用本地脚本。它只取 [SKILL.md](skills/shuo-ren-hua/SKILL.md) 里以 `> ` 开头的第一行作为提醒。要改提醒，只需改本机已安装的这一行。
+Call the skill by name when you need it. Your agent may also select it automatically. If you want a reminder on each prompt, the local script reads the first line that starts with `> ` in the installed [SKILL.md](skills/shuo-ren-hua/SKILL.md).
 
-在 macOS 或 Linux 上运行下表的命令，查看为本机生成的配置。**命令只打印，不会替你改设置。** 先检查输出中的解释器和脚本路径，再把新增条目合入相应事件的数组。已有同名事件时追加一项，保留原来的条目。不要重复添加同一个脚本。
+After installation on macOS or Linux, choose one command below. **It only prints settings.** Review the paths, then add the new entry to the event list in your configuration file. Keep any existing entries and avoid adding the same script twice.
 
-| 预览命令 | 默认配置文件 | 事件 |
+| Preview | Default configuration file | Event |
 | --- | --- | --- |
 | `python3 setup_skill.py codex --hooks` | `~/.codex/hooks.json` | [UserPromptSubmit](https://learn.chatgpt.com/docs/hooks#userpromptsubmit) |
 | `python3 setup_skill.py claude --hooks` | `~/.claude/settings.json` | [UserPromptSubmit](https://code.claude.com/docs/en/hooks#userpromptsubmit) |
 | `python3 setup_skill.py hermes --hooks` | `~/.hermes/config.yaml` | [pre_llm_call](https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks) |
 
-新开会话，按宿主提示审阅脚本并决定是否信任。Hermes 可用 `hermes hooks list` 查看授权状态。把任务从 Hermes 交给 Claude Code 时，两个进程各读自己的设置。委派时只描述任务，不要复制整段提醒。Claude Code 的 [--bare 模式](https://code.claude.com/docs/en/cli-reference) 会跳过自动发现的个人配置。
+Start a new chat and review any trust prompts. In Hermes, check `hermes hooks list`. If Hermes delegates a task to Claude Code, each tool reads its own settings. Claude Code's [`--bare` mode](https://code.claude.com/docs/en/cli-reference) skips automatic discovery of personal settings.
 
-脚本会在本机接收工具传入的事件数据。它不联网，不保存对话，不改项目文件。工具自身怎样处理会话取决于各自的设置。自动提醒只影响模型收到的指令，无法保证每次回答都符合要求。
+The script reads the event locally. It does not connect to the network, save conversations, or edit project files. The host handles the conversation under its own settings. A reminder cannot guarantee that a model follows every instruction.
 
-**卸载或升级**　先删除自己添加的提醒条目，备份并移出对应技能目录中的 `shuo-ren-hua` 文件夹。升级时再安装新版。不要删除整个技能目录或清空其他设置。
+**To uninstall or upgrade**, remove only the reminder entry you added. Back up the installed `shuo-ren-hua` folder and move it out of the skills directory. To upgrade, install the new version afterward.
 
-## 为什么要把提醒做成可选项
+## Where the examples come from
 
-[PrefEval，ICLR 2025](https://arxiv.org/abs/2502.09597) 研究了模型在多轮对话里遵循用户偏好的表现。回答前再提醒一次，在多项实验中有帮助。这里用同样的思路处理中文写作，效果请用自己的任务比较。用词和术语的选择也参考了 [Google 技术写作指南](https://developers.google.com/tech-writing/one/words)。
+The quick rewrite takes its cue from [pstack’s `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md). The example adds a language rule so a request for simpler wording does not turn into a translation. The writing examples also draw on [pstack’s technical writing guide](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md) and [Google’s guide to choosing words](https://developers.google.com/tech-writing/one/words).
 
-## English
-
-A standalone Agent Skill for plain Chinese. It keeps technical details, numbers and uncertainty intact. Copy [the skill folder](skills/shuo-ren-hua/) to your preferred agent's skills directory, or run `python3 setup_skill.py codex --install` from this repository. Replace `codex` with `claude` or `hermes` as needed. The optional local prompt hook requires a separate manual setup. No API key or external service is needed by the scripts.
+[PrefEval](https://arxiv.org/abs/2502.09597) studies how models follow preferences across conversations. The optional reminder lets you try that idea on your own tasks.
 
 [MIT License](LICENSE)
