@@ -1,10 +1,10 @@
 {
-  "name": "shuo-ren-hua",
-  "description": "Write plain Chinese without losing technical details, facts, or uncertainty.",
-  "version": "0.2.0",
+  "name": "plain-language-writing",
+  "description": "Write clearly in English or Chinese. Simplify the last reply in its original language or give both versions on request.",
+  "version": "0.3.0",
   "license": "MIT",
   "author": {
-    "name": "shuo-ren-hua contributors"
+    "name": "Plain Language Writing contributors"
   },
   "skills": "./skills/"
 }

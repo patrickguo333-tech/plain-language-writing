@@ -4,11 +4,19 @@ English · [简体中文](README.zh-CN.md)
 
 Get a straight answer without losing the conditions that make it true. Use familiar words, keep exact technical names, and leave out promises the source never made.
 
-**Beta 0.2.0** · The installed skill targets Chinese writing. The English examples below show the same editing choices. You can try the rewrite prompt in either language. The command is still `shuo-ren-hua`.
+**Beta 0.3.0** · Write in English or Chinese. Rewrites keep the original language. Ask for a translation or for both versions in the order you need.
 
 ## Make the last answer clearer
 
-If an answer is hard to follow, ask for another pass in the same chat. This works as a standalone prompt.
+Try one of these in the same chat. Use `$plain-language-writing` in Codex or `/plain-language-writing` in Claude Code and Hermes.
+
+| Goal | Example |
+| --- | --- |
+| Simplify the last English answer, keeping it in English | `$plain-language-writing 说人话` |
+| Simplify the last Chinese answer, keeping it in Chinese | `/plain-language-writing In plain language, please.` |
+| Get both versions | `/plain-language-writing Write this for customers in Chinese, then in English.` |
+
+To try the idea before installing, paste this prompt.
 
 > Say that again in plain language. Keep the language of your last reply, the facts, and any limits. Give me just the rewrite.
 
@@ -41,23 +49,27 @@ A careful answer might read “We can't say refunds are faster because we didn't
 
 Try the same task for an engineer who needs the exact name `refund_status`. Check that the name stays intact and the three pending refunds do not become three failures.
 
+**Before forwarding a reply**, read the first sentence on its own. Some models still make a broad promise and put the conditions later. Check the last line for an offer or a deadline you never agreed to.
+
 ## Install
+
+**Upgrading from 0.2.0?** The new command name is `plain-language-writing`. If you installed `shuo-ren-hua`, back up that folder and move it out of the skills directory before installing. Remove only its optional reminder entry. Generate a new reminder afterward if needed. The installer leaves the old version alone.
 
 Download and extract the ZIP from **Code → Download ZIP**. Open a terminal in the folder with `setup_skill.py`. You need Python 3.9 or later. Choose one command below. Leave off `--install` to preview the destination. The installer stops if the folder already exists.
 
 | Tool | Install | Start a new chat and type this before your task |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$shuo-ren-hua` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/shuo-ren-hua` |
-| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/shuo-ren-hua` |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 setup_skill.py codex --install` | `$plain-language-writing` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 setup_skill.py claude --install` | `/plain-language-writing` |
+| [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | `python3 setup_skill.py hermes --install` | `/plain-language-writing` |
 
-On Windows you can use `py -3` in place of `python3`. For a manual install, copy the entire [shuo-ren-hua folder](skills/shuo-ren-hua/) to `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, or `~/.hermes/skills/` for Hermes. If you use multiple profiles, check the preview first.
+On Windows you can use `py -3` in place of `python3`. For a manual install, copy the entire [plain-language-writing folder](skills/plain-language-writing/) to `~/.agents/skills/` for Codex, `~/.claude/skills/` for Claude Code, or `~/.hermes/skills/` for Hermes. If you use multiple profiles, check the preview first.
 
-To try it in Claude Code without installing, run `claude --plugin-dir .` from the repository root, then use `/shuo-ren-hua:shuo-ren-hua`.
+To try it in Claude Code without installing, run `claude --plugin-dir .` from the repository root, then use `/plain-language-writing:plain-language-writing`.
 
 ## Optional reminders
 
-Call the skill by name when you need it. Your agent may also select it automatically. If you want a reminder on each prompt, the local script reads the first line that starts with `> ` in the installed [SKILL.md](skills/shuo-ren-hua/SKILL.md).
+Call the skill by name when you need it. Your agent may also select it automatically. If you want a reminder on each prompt, the local script reads the first line that starts with `> ` in the installed [SKILL.md](skills/plain-language-writing/SKILL.md).
 
 After installation on macOS or Linux, choose one command below. **It only prints settings.** Review the paths, then add the new entry to the event list in your configuration file. Keep any existing entries and avoid adding the same script twice.
 
@@ -71,11 +83,11 @@ Start a new chat and review any trust prompts. In Hermes, check `hermes hooks li
 
 The script reads the event locally. It does not connect to the network, save conversations, or edit project files. The host handles the conversation under its own settings. A reminder cannot guarantee that a model follows every instruction.
 
-**To uninstall or upgrade**, remove only the reminder entry you added. Back up the installed `shuo-ren-hua` folder and move it out of the skills directory. To upgrade, install the new version afterward.
+**To uninstall or upgrade**, remove only the reminder entry you added. Back up the installed `plain-language-writing` folder and move it out of the skills directory. To upgrade, install the new version afterward.
 
 ## Where the examples come from
 
-The quick rewrite takes its cue from [pstack’s `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md). The example adds a language rule so a request for simpler wording does not turn into a translation. The writing examples also draw on [pstack’s technical writing guide](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md) and [Google’s guide to choosing words](https://developers.google.com/tech-writing/one/words).
+The quick rewrite takes its cue from [pstack’s `/bro`](https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md). The skill adds a language rule so a request for simpler wording does not turn into a translation. The writing examples also draw on [pstack’s technical writing guide](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md) and [Google’s guide to choosing words](https://developers.google.com/tech-writing/one/words).
 
 [PrefEval](https://arxiv.org/abs/2502.09597) studies how models follow preferences across conversations. The optional reminder lets you try that idea on your own tasks.
 
