@@ -1,0 +1,10 @@
+{
+  "name": "shuo-ren-hua",
+  "description": "Write plain Chinese without losing technical details, facts, or uncertainty.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": {
+    "name": "shuo-ren-hua contributors"
+  },
+  "skills": "./skills/"
+}
